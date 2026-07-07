@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | Creative Space</title>
+    <style>
+        /* Modern CSS Reset & Variable Setup */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --bg-dark: #050508;       
+            --card-bg: #0b0c10;       
+            --accent-glow: #bc13fe;   
+            --accent-cyan: #00f0ff;   
+            --text-main: #ffffff;
+            --text-muted: #8b949e;
+            --accent-insta: #ff304f;  
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+
+        nav {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            background: rgba(5, 5, 8, 0.85);
+            backdrop-filter: blur(16px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: 6px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+            margin-bottom: 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+            text-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0 10%;
+            position: relative;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: 25%;
+            left: 25%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(188, 19, 254, 0.12) 0%, transparent 70%);
+            filter: blur(60px);
+            z-index: -1;
+            animation: floatGlow 8s infinite alternate ease-in-out;
+        }
+
+        .hero-glow-secondary {
+            position: absolute;
+            bottom: 20%;
+            right: 20%;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.1) 0%, transparent 70%);
+            filter: blur(60px);
+            z-index: -1;
+            animation: floatGlow 6s infinite alternate-reverse ease-in-out;
+        }
+
+        .welcome-tag {
+            color: var(--accent-cyan);
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 0.75rem;
+            font-size: 0.8rem;
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            max-width: 850px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, var(--accent-glow), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-btn {
+            padding: 1rem 2.5rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #fff;
+            background: transparent;
+            border: 2px solid var(--accent-cyan);
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            background: var(--accent-cyan);
+            color: #000;
+            box-shadow: 0 0 25px var(--accent-cyan);
+        }
+
+        .section {
+            padding: 6rem 10%;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 3.5rem;
+            position: relative;
+            display: inline-block;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-glow);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            padding: 2.5rem;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.2), inset 0 0 10px rgba(0, 240, 255, 0.05);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.8rem;
+            min-height: 70px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            background: rgba(188, 19, 254, 0.05);
+            padding: 0.35rem 0.85rem;
+            border-radius: 4px;
+            color: var(--accent-glow);
+            border: 1px solid rgba(188, 19, 254, 0.2);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .connect-box {
+            background: linear-gradient(135deg, #120917, #09131a);
+            border: 1px solid rgba(255, 48, 79, 0.15);
+            border-radius: 12px;
+            padding: 3rem;
+            text-align: center;
+            max-width: 600px;
+            margin: 2rem auto 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .connect-box h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .insta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.9rem 2rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            background: transparent;
+            border: 2px solid var(--accent-insta);
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 48, 79, 0.2);
+            margin-top: 1rem;
+        }
+
+        .insta-btn:hover {
+            transform: scale(1.05);
+            background: var(--accent-insta);
+            box-shadow: 0 0 25px var(--accent-insta);
+        }
+
+        footer {
+            text-align: center;
+            padding: 4rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @keyframes floatGlow {
+            0% { transform: scale(1) translate(0px, 0px); opacity: 0.8; }
+            100% { transform: scale(1.1) translate(20px, -20px); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .section { padding: 4rem 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero-glow"></div>
+    <div class="hero-glow-secondary"></div>
+
+    <nav>
+        <div class="logo">BHUMAN.B</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#passions">My Worlds</a>
+            <a href="#contact">Connect</a>
+        </div>
+    </nav>
+
+    <main class="hero" id="about">
+        <p class="welcome-tag">WELCOME TO THE HUB</p>
+        <h1>Hi, I'm a Creator, <span>Gamer & Math Enthusiast</span>.</h1>
+        <p class="hero-desc">Blending the logic of mathematical shortcuts, the creativity of digital art, and the competitive drive of gaming into one premium interface.</p>
+        <button class="cta-btn" onclick="document.getElementById('passions').scrollIntoView({behavior: 'smooth'})">Explore My Space</button>
+    </main>
+
+    <section class="section" id="passions">
+        <h2 class="section-title">What I Do</h2>
+        <div class="projects-grid">
+            
+            <div class="project-card">
+                <div class="card-icon">🎮</div>
+                <h3>Gaming & Strat Hub</h3>
+                <p>Analyzing high-level gameplay mechanics, breaking down competitive metas, and exploring immersive digital world designs.</p>
+                <div class="tags">
+                    <span class="tag">Mechanics</span>
+                    <span class="tag">Strategy</span>
+                    <span class="tag">UI Design</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="card-icon">🎨</div>
+                <h3>Art & Illustration Gallery</h3>
+                <p>Bringing concepts to life through sketching, digital design, and exploring composition, lighting, and anatomy.</p>
+                <div class="tags">
+                    <span class="tag">Digital Art</span>
+                    <span class="tag">Sketching</span>
+                    <span class="tag">Concept Art</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="card-icon">⚡</div>
+                <h3>Mental Math & Shortcuts</h3>
+                <p>Cracking rapid calculations, logic puzzles, and neat algebraic patterns that make complex problems look easy.</p>
+                <div class="tags">
+                    <span class="tag">Mental Math</span>
+                    <span class="tag">Logic Puzzles</span>
+                    <span class="tag">Algorithms</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="connect-box" id="contact">
+            <h3>Let's Connect</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">Keep up with my drawings, gaming highlights, and daily updates.</p>
+            
+            <a href="https://instagram.com/bhumanrockstar" target="_blank" class="insta-btn">
+                📸 Instagram Profile
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Crafted with Passion. Powered by Code.</p>
+    </footer>
+
+</body>
+</html>
